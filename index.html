@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Grupo Urbanía</title>
+    <style>
+        :root {
+            --primary-color: #60A61E;
+            --primary-dark: #4d8718;
+            --primary-light: #6bb322;
+            --primary-lighter: #7bc12b;
+            --secondary-color: #f4c542;
+            --secondary-dark: #ffd700;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --background-light: #f8fafc;
+            --background-white: #ffffff;
+            --border-color: #e1e8ed;
+            --success-color: #28a745;
+            --success-light: #20c997;
+            --shadow-light: rgba(96, 166, 30, 0.1);
+            --shadow-medium: rgba(96, 166, 30, 0.3);
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+            --overlay-light: rgba(255, 255, 255, 0.1);
+            --overlay-medium: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--primary-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: var(--background-white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow-dark);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        .login-form-section {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .brand-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--background-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            z-index: 1;
+            position: relative;
+        }
+        /* 
+        .logo-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--secondary-dark));
+            border-radius: 8px;
+            margin-right: 15px;
+            position: relative;
+            vertical-align: middle;
+        }
+
+         
+        .logo-icon::before {
+            content: '🏠';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+        }
+        */
+
+        .tagline {
+            font-size: 1.1em;
+            opacity: 0.9;
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .building-illustration {
+            width: 200px;
+            height: 150px;
+            background: var(--overlay-light);
+            border-radius: 15px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .building {
+            width: 30px;
+            background: var(--overlay-medium);
+            border-radius: 3px 3px 0 0;
+            margin: 0 3px;
+            position: relative;
+        }
+
+        .building-1 { height: 60px; }
+        .building-2 { height: 80px; }
+        .building-3 { height: 70px; }
+        .building-4 { height: 90px; }
+
+        .building::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            height: calc(100% - 10px);
+            background: 
+                linear-gradient(transparent 0px, var(--shadow-medium) 0px, var(--shadow-medium) 8px, transparent 8px),
+                linear-gradient(transparent 12px, var(--shadow-medium) 12px, var(--shadow-medium) 20px, transparent 20px),
+                linear-gradient(transparent 24px, var(--shadow-medium) 24px, var(--shadow-medium) 32px, transparent 32px),
+                linear-gradient(transparent 36px, var(--shadow-medium) 36px, var(--shadow-medium) 44px, transparent 44px);
+            background-size: 100% 8px;
+        }
+
+        .form-title {
+            font-size: 2.2em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--background-light);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--background-white);
+            box-shadow: 0 0 0 3px var(--shadow-light);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--background-white);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+        }
+
+        .remember-me label {
+            color: var(--text-primary);
+            font-weight: normal;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .brand-section {
+                padding: 30px 20px;
+            }
+
+            .login-form-section {
+                padding: 40px 30px;
+            }
+
+            .logo {
+                font-size: 2em;
+            }
+
+            .building-illustration {
+                width: 150px;
+                height: 100px;
+            }
+
+            .building {
+                width: 20px;
+            }
+
+            .building-1 { height: 40px; }
+            .building-2 { height: 55px; }
+            .building-3 { height: 45px; }
+            .building-4 { height: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form-section">
+            <h1 class="form-title">Bienvenido</h1>
+            <p class="form-subtitle">Ingresa a tu cuenta de Grupo Urbanía</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Recordarme</label>
+                </div>
+                
+                <button type="submit" class="login-button">Iniciar Sesión</button>
+                
+                <div class="forgot-password">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="brand-section">
+            <div class="logo">
+                <!-- <span class="logo-icon"></span> -->
+                Grupo Urbanía
+            </div>
+            <p class="tagline">La llave de tu hogar</p>
+            
+            <div class="building-illustration">
+                <div class="building building-1"></div>
+                <div class="building building-2"></div>
+                <div class="building building-3"></div>
+                <div class="building building-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                const button = document.querySelector('.login-button');
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+                const primaryDark = getComputedStyle(document.documentElement).getPropertyValue('--primary-dark').trim();
+                const successColor = getComputedStyle(document.documentElement).getPropertyValue('--success-color').trim();
+                const successLight = getComputedStyle(document.documentElement).getPropertyValue('--success-light').trim();
+                
+                button.innerHTML = 'Iniciando sesión...';
+                button.style.background = `linear-gradient(135deg, ${successColor}, ${successLight})`;
+                
+                setTimeout(() => {
+                    window.location.href = 'selector.html';
+                    button.innerHTML = 'Iniciar Sesión';
+                    button.style.background = `linear-gradient(135deg, ${primaryColor}, ${primaryDark})`;
+                }, 1500);
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+
+        const tagline = document.querySelector('.tagline');
+        const text = 'La llave de tu hogar';
+        let index = 0;
+        
+        function typeWriter() {
+            if (index < text.length) {
+                tagline.innerHTML = text.slice(0, index + 1) + '<span style="opacity: 0.5;">|</span>';
+                index++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(() => {
+                    tagline.innerHTML = text;
+                }, 500);
+            }
+        }
+        
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>
