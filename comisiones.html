@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Panel</title>
+    <!-- --------------------- SELECTOR STYLES --------------------- -->
+    <link rel="stylesheet" href="./selector.css">
+
+    <!-- --------------------- COMISIONES STYLES --------------------- -->
+    <link rel="stylesheet" href="./comisiones.css">
+    <link rel="stylesheet" href="./comisionesForm.css">
+
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="menu-icon active" data-panel="dashboard.html" title="Dashboard">
+            <div class="icon icon-dashboard"></div>
+            <span class="tooltip">Dashboard</span>
+        </div>
+
+        <div class="menu-icon" data-panel="comisiones2.html" title="Propiedades">
+            <div class="icon icon-properties"></div>
+            <span class="tooltip">Propiedades</span>
+        </div>
+
+        <div class="menu-icon" data-panel="inquilinos" title="Inquilinos">
+            <div class="icon icon-tenants"></div>
+            <span class="tooltip">Inquilinos</span>
+        </div>
+
+        <div class="menu-icon" data-panel="pagos" title="Pagos">
+            <div class="icon icon-payments"></div>
+            <span class="tooltip">Pagos</span>
+        </div>
+
+        <div class="menu-icon" data-panel="mantenimiento" title="Mantenimiento">
+            <div class="icon icon-maintenance"></div>
+            <span class="tooltip">Mantenimiento</span>
+        </div>
+
+        <div class="menu-icon" data-panel="reportes" title="Reportes">
+            <div class="icon icon-reports"></div>
+            <span class="tooltip">Reportes</span>
+        </div>
+
+        <div class="menu-separator"></div>
+
+        <div class="spacer"></div>
+
+        <div class="menu-icon" title="Configuración">
+            <div class="icon icon-settings"></div>
+            <span class="tooltip">Configuración</span>
+        </div>
+
+        <div class="menu-icon" title="Ayuda">
+            <div class="icon icon-help"></div>
+            <span class="tooltip">Ayuda</span>
+        </div>
+
+        <div class="menu-icon" title="Usuario">
+            <div class="icon icon-user"></div>
+            <span class="tooltip">Usuario</span>
+        </div>
+
+        <div class="menu-icon" id="themeToggle" title="Cambiar tema">
+            <div class="icon icon-theme"></div>
+            <span class="tooltip">Cambiar tema</span>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+
+
+            <div class="selector-container">
+                
+
+                <h1 class="page-title">Selecciona un Panel</h1>
+                <p class="page-subtitle">Elige el panel al que deseas acceder</p>
+
+                <div class="panels-grid">
+                    <div class="panel-card" data-panel="comisiones">
+                        <div class="panel-icon">💰</div>
+                        <h3 class="panel-name">Comisiones Activas</h3>
+                        <p class="panel-description">Consulta y gestiona las comisiones activas de asesores y gerentes</p>
+                    </div>
+
+                    <div class="panel-card" data-panel="historial">
+                        <div class="panel-icon">📋</div>
+                        <h3 class="panel-name">Historial</h3>
+                        <p class="panel-description">Revisa el historial completo de comisiones y transacciones</p>
+                    </div>
+
+                    <div class="panel-card" data-panel="permisos">
+                        <div class="panel-icon">🔐</div>
+                        <h3 class="panel-name">Permisos</h3>
+                        <p class="panel-description">Administra roles, permisos y accesos del sistema</p>
+                    </div>
+
+                    <div class="panel-card" data-panel="registrar">
+                        <div class="panel-icon">👤</div>
+                        <h3 class="panel-name">Registrar Asesor/Gerente</h3>
+                        <p class="panel-description">Registra nuevos asesores o gerentes en el sistema</p>
+                    </div>
+
+                    <div class="panel-card" data-panel="porcentajes">
+                        <div class="panel-icon">📊</div>
+                        <h3 class="panel-name">Modificar Porcentajes</h3>
+                        <p class="panel-description">Ajusta los porcentajes de comisión por rol o individual</p>
+                    </div>
+                </div>
+
+            
+            </div>
+    
+    </main>
+
+    <script>
+        // Activar/desactivar items del menú lateral
+        const menuItems = document.querySelectorAll('.menu-icon[data-panel]');
+        const panelCards = document.querySelectorAll('.panel-card');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Cargar tema guardado
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+        }
+        
+        // Toggle de tema
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.body.classList.toggle('light-theme');
+            const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+            localStorage.setItem('theme', currentTheme);
+        });
+        
+        // Sincronizar clicks en el menú lateral
+        menuItems.forEach(item => {
+            item.addEventListener('click', async () => {
+                menuItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                const pageName = item.dataset.panel;
+                alert(`Accediendo al panel: ${pageName.toUpperCase()}\n\nRedirigiendo...`);
+                const res = await fetch(pageName);
+                const html = await res.text();
+                document.getElementById('main-content').innerHTML = html;
+                
+            });
+        });
+
+        // Clicks en las tarjetas de panel
+        panelCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                const panelName = card.dataset.panel;
+                
+                // Activar el icono correspondiente en el menú lateral
+                menuItems.forEach(item => {
+                    if (item.dataset.panel === panelName) {
+                        menuItems.forEach(i => i.classList.remove('active'));
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Efecto ripple
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(96, 166, 30, 0.3)';
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.left = e.offsetX - 50 + 'px';
+                ripple.style.top = e.offsetY - 50 + 'px';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+                
+                alert(`Accediendo al panel: ${panelName.toUpperCase()}\n\nRedirigiendo...`);
+            });
+        });
+
+        // Agregar animación de ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+
+        
+    </script>
+
+</body>
+</html>

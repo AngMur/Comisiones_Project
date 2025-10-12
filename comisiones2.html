@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./comisionesForm.css">
+    <link rel="stylesheet" href="./comisiones.css">
+</head>
+<body>
+    <div class="selector-container">
+<!-- Header -->
+        <div class="header-section">
+            <h1>💼 Gestión de Comisiones</h1>
+            <p>Registra y administra las comisiones de ventas</p>
+        </div>
+
+        <!-- Botón para abrir el formulario -->
+        <button class="btn-add" id="btnOpenModal">
+            <span>➕</span>
+            Agregar Nueva Comisión
+        </button>
+
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Nueva Comisión</h2>
+                <button class="close-btn" id="btnCloseModal">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Sección del Formulario -->
+                <div class="form-section">
+                    <form id="comisionForm">
+                        <!-- Selector de Tipo de Comisión -->
+                        <div class="tipo-selector-wrapper">
+                            <label>Tipo de Comisión</label>
+                            <div class="tipo-selector">
+                                <div class="tipo-option tipo-tradicional">
+                                    <input type="radio" id="tradicional" name="tipoComision" value="tradicional" required>
+                                    <label for="tradicional">
+                 
+                                        <div class="tipo-icon">🏆</div>
+                                        <div class="tipo-text">
+                                            <p class="tipo-title">Tradicional</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="tipo-option tipo-compartida">
+                                    <input type="radio" id="compartida" name="tipoComision" value="compartida">
+                                    <label for="compartida">
+                                        <div class="tipo-icon">🤝</div>
+                                        <div class="tipo-text">
+                                            <p class="tipo-title">Compartida</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="tipo-option tipo-multipunto">
+                                    <input type="radio" id="multipunto" name="tipoComision" value="multipunto">
+                                    <label for="multipunto">
+                                        <div class="tipo-icon">🎯</div>
+                                        <div class="tipo-text">
+                                            <p class="tipo-title">MultiPunto</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campos del formulario -->
+                        <div class="form-grid" id="formFields">
+                            <div class="form-group">
+                                <label>Desarrollo</label>
+                                <input type="text" id="desarrollo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha</label>
+                                <input type="date" id="fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Concepto</label>
+                                <select id="concepto" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option>ESCRITURA</option>
+                                    <option>GERENCIA</option>
+                                    <option>CONTRATO</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha Contrato</label>
+                                <input type="date" id="fechaContrato" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Vendedor</label>
+                                <input type="text" id="vendedor" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Referencia</label>
+                                <input type="text" id="referencia" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Departamento</label>
+                                <input type="text" id="departamento" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Cliente</label>
+                                <input type="text" id="cliente" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Precio</label>
+                                <input type="number" step="0.01" id="precio" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Porcentaje Comisión (%)</label>
+                                <input type="number" step="0.0001" id="porcentaje" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Medio</label>
+                                <select id="medio" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option>PUNTO DE VENTA</option>
+                                    <option>RECOMENDACION</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo Venta</label>
+                                <select id="tipoVenta" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option>MultiPunto</option>
+                                    <option>Tradicional</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sección de Preview -->
+                <div class="preview-section">
+                    <h3>📊 Vista Previa de Comisiones</h3>
+                    <div class="preview-stats">
+                        <div class="preview-stat">Total: <strong id="totalComisiones">$0.00</strong></div>
+                        <div class="preview-stat">Registros: <strong id="cantidadRegistros">0</strong></div>
+                    </div>
+                    <div class="preview-table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Vendedor</th>
+                                    <th>Cliente</th>
+                                    <th>Depa</th>
+                                    <th>Comisión</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="preview-empty">
+                                            <div class="preview-empty-icon">📋</div>
+                                            <p>No hay comisiones registradas</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                <button class="btn btn-primary" id="btnGuardar">Guardar Comisión</button>
+            </div>
+        </div>
+    </div>
+
+   
+
+
+        
+        <div class="table" id="customers_table">
+            <section class="table__header">
+                <!-- <h1>Customer's Orders</h1> -->
+                <div class=""></div>
+                <div class="input-group">
+                    <input type="search" placeholder="Search Data...">
+                    <img src="images/search.png" alt="">
+                </div>
+                <div class="export__file">
+                    <label for="export-file" class="export__file-btn" title="Export File"></label>
+                    <input type="checkbox" id="export-file">
+                    <div class="export__file-options">
+                        <label>Export As &nbsp; &#10140;</label>
+                        <label for="export-file" id="toPDF">PDF <img src="images/pdf.png" alt=""></label>
+                        <label for="export-file" id="toJSON">JSON <img src="images/json.png" alt=""></label>
+                        <label for="export-file" id="toCSV">CSV <img src="images/csv.png" alt=""></label>
+                        <label for="export-file" id="toEXCEL">EXCEL <img src="images/excel.png" alt=""></label>
+                    </div>
+                </div>
+            </section>
+            <section class="table__body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th> Id <span class="icon-arrow">&UpArrow;</span></th>
+                            <th> Customer <span class="icon-arrow">&UpArrow;</span></th>
+                            <th> Location <span class="icon-arrow">&UpArrow;</span></th>
+                            <th> Order Date <span class="icon-arrow">&UpArrow;</span></th>
+                            <th> Status <span class="icon-arrow">&UpArrow;</span></th>
+                            <th> Amount <span class="icon-arrow">&UpArrow;</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td> 1 </td>
+                            <td> <img src="images/Zinzu Chan Lee.jpg" alt="">Zinzu Chan Lee</td>
+                            <td> Seoul </td>
+                            <td> 17 Dec, 2022 </td>
+                            <td>
+                                <p class="status delivered">Delivered</p>
+                            </td>
+                            <td> <strong> $128.90 </strong></td>
+                        </tr>
+                        <tr>
+                            <td> 2 </td>
+                            <td><img src="images/Zinzu Chan Lee.jpg" alt=""> Jeet Saru </td>
+                            <td> Kathmandu </td>
+                            <td> 27 Aug, 2023 </td>
+                            <td>
+                                <p class="status cancelled">Cancelled</p>
+                            </td>
+                            <td> <strong>$5350.50</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 3</td>
+                            <td><img src="images/Sonal Gharti.jpg" alt=""> Sonal Gharti </td>
+                            <td> Tokyo </td>
+                            <td> 14 Mar, 2023 </td>
+                            <td>
+                                <p class="status shipped">Shipped</p>
+                            </td>
+                            <td> <strong>$210.40</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 4</td>
+                            <td><img src="images/Alson GC.jpg" alt=""> Alson GC </td>
+                            <td> New Delhi </td>
+                            <td> 25 May, 2023 </td>
+                            <td>
+                                <p class="status delivered">Delivered</p>
+                            </td>
+                            <td> <strong>$149.70</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 5</td>
+                            <td><img src="images/Sarita Limbu.jpg" alt=""> Sarita Limbu </td>
+                            <td> Paris </td>
+                            <td> 23 Apr, 2023 </td>
+                            <td>
+                                <p class="status pending">Pending</p>
+                            </td>
+                            <td> <strong>$399.99</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 6</td>
+                            <td><img src="images/Alex Gonley.jpg" alt=""> Alex Gonley </td>
+                            <td> London </td>
+                            <td> 23 Apr, 2023 </td>
+                            <td>
+                                <p class="status cancelled">Cancelled</p>
+                            </td>
+                            <td> <strong>$399.99</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 7</td>
+                            <td><img src="images/Alson GC.jpg" alt=""> Jeet Saru </td>
+                            <td> New York </td>
+                            <td> 20 May, 2023 </td>
+                            <td>
+                                <p class="status delivered">Delivered</p>
+                            </td>
+                            <td> <strong>$399.99</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 8</td>
+                            <td><img src="images/Sarita Limbu.jpg" alt=""> Aayat Ali Khan </td>
+                            <td> Islamabad </td>
+                            <td> 30 Feb, 2023 </td>
+                            <td>
+                                <p class="status pending">Pending</p>
+                            </td>
+                            <td> <strong>$149.70</strong> </td>
+                        </tr>
+                        <tr>
+                            <td> 9</td>
+                            <td><img src="images/Alex Gonley.jpg" alt=""> Alson GC </td>
+                            <td> Dhaka </td>
+                            <td> 22 Dec, 2023 </td>
+                            <td>
+                                <p class="status cancelled">Cancelled</p>
+                            </td>
+                            <td> <strong>$249.99</strong> </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        
+        </div>
+
+      <script>
+        // Array para almacenar las comisiones
+        let comisiones = [];
+
+        // Referencias a elementos
+        const modal = document.getElementById('modal');
+        const btnOpenModal = document.getElementById('btnOpenModal');
+        const btnCloseModal = document.getElementById('btnCloseModal');
+        const btnCancelar = document.getElementById('btnCancelar');
+        const btnGuardar = document.getElementById('btnGuardar');
+        const form = document.getElementById('comisionForm');
+        const formFields = document.getElementById('formFields');
+        const tableBody = document.getElementById('tableBody');
+
+        // Abrir modal
+        btnOpenModal.addEventListener('click', function() {
+            modal.classList.add('active');
+        });
+
+        // Cerrar modal
+        function closeModal() {
+            modal.classList.remove('active');
+            form.reset();
+            formFields.classList.remove('visible');
+        }
+
+        btnCloseModal.addEventListener('click', closeModal);
+        btnCancelar.addEventListener('click', closeModal);
+
+        // Cerrar modal al hacer clic fuera
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Mostrar campos al seleccionar tipo de comisión
+        document.querySelectorAll('input[name="tipoComision"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                setTimeout(() => {
+                    formFields.classList.add('visible');
+                }, 10);
+            });
+        });
+
+        // Guardar comisión
+        btnGuardar.addEventListener('click', function() {
+            if (form.checkValidity()) {
+                // Obtener datos del formulario
+                const tipoComision = document.querySelector('input[name="tipoComision"]:checked').value;
+                const desarrollo = document.getElementById('desarrollo').value;
+                const fecha = document.getElementById('fecha').value;
+                const concepto = document.getElementById('concepto').value;
+                const vendedor = document.getElementById('vendedor').value;
+                const cliente = document.getElementById('cliente').value;
+                const departamento = document.getElementById('departamento').value;
+                const precio = parseFloat(document.getElementById('precio').value);
+                const porcentaje = parseFloat(document.getElementById('porcentaje').value);
+                
+                // Calcular comisión
+                const comision = precio * (porcentaje / 100);
+                
+                // Crear objeto de comisión
+                const nuevaComision = {
+                    id: Date.now(),
+                    tipo: tipoComision,
+                    desarrollo,
+                    fecha,
+                    concepto,
+                    vendedor,
+                    cliente,
+                    departamento,
+                    precio,
+                    porcentaje,
+                    comision
+                };
+                
+                // Agregar a array
+                comisiones.push(nuevaComision);
+                
+                // Actualizar tabla
+                actualizarTabla();
+                
+                alert('¡Comisión guardada exitosamente!');
+                
+                // Limpiar formulario pero mantener modal abierto
+                form.reset();
+                formFields.classList.remove('visible');
+            } else {
+                form.reportValidity();
+            }
+        });
+
+        // Actualizar tabla
+        function actualizarTabla() {
+            if (comisiones.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="preview-empty">
+                                <div class="preview-empty-icon">📋</div>
+                                <p>No hay comisiones registradas</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tableBody.innerHTML = comisiones.map(com => `
+                    <tr>
+                        <td><span class="badge badge-${com.tipo}">${com.tipo.charAt(0).toUpperCase() + com.tipo.slice(1)}</span></td>
+                        <td>${com.vendedor}</td>
+                        <td>${com.cliente}</td>
+                        <td><strong>${com.departamento}</strong></td>
+                        <td class="currency">$${com.comision.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                        <td><button class="btn-delete" onclick="eliminarComision(${com.id})">🗑️</button></td>
+                    </tr>
+                `).join('');
+            }
+            
+            // Actualizar estadísticas
+            actualizarEstadisticas();
+        }
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            const totalComisiones = comisiones.reduce((sum, com) => sum + com.comision, 0);
+            document.getElementById('totalComisiones').textContent = '$' + totalComisiones.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('cantidadRegistros').textContent = comisiones.length;
+        }
+
+        // Eliminar comisión
+        function eliminarComision(id) {
+            if (confirm('¿Estás seguro de eliminar esta comisión?')) {
+                comisiones = comisiones.filter(com => com.id !== id);
+                actualizarTabla();
+            }
+        }
+    </script>
+</body>
+</html>
