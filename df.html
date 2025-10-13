@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Comisiones - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #60a61e 0%, #4a8518 100%);
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 30, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: #7a9999;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: #60a61e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(96, 166, 30, 0.4);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .user-profile {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #60a61e;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            color: #7a9999;
+            font-size: 0.75rem;
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title-section h1 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .breadcrumb a {
+            color: #60a61e;
+            text-decoration: none;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .notification-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .notification-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 10px 0;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+        }
+
+        .stat-change.positive {
+            color: #60a61e;
+        }
+
+        .stat-change.negative {
+            color: #dc3545;
+        }
+
+        /* Table Container */
+        main.table {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(7px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .table__header {
+            background-color: rgba(255, 255, 255, 0.4);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .table__header h2 {
+            color: #1a1a1a;
+            font-size: 1.4rem;
+        }
+
+        .table__header .input-group {
+            width: 300px;
+            background-color: #fff;
+            padding: 0 15px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            transition: .2s;
+            border: 2px solid #e0e0e0;
+        }
+
+        .table__header .input-group:focus-within {
+            border-color: #60a61e;
+            box-shadow: 0 0 0 3px rgba(96, 166, 30, 0.1);
+        }
+
+        .table__header .input-group i {
+            color: #60a61e;
+            font-size: 1rem;
+        }
+
+        .table__header .input-group input {
+            width: 100%;
+            padding: 12px 10px;
+            background-color: transparent;
+            border: none;
+            outline: none;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(96, 166, 30, 0.3);
+        }
+
+        .btn-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(96, 166, 30, 0.4);
+        }
+
+        .export__file {
+            position: relative;
+        }
+
+        .export__file .export__file-btn {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .export__file .export__file-btn i {
+            color: #60a61e;
+            font-size: 1.2rem;
+        }
+
+        .export__file .export__file-btn:hover { 
+            transform: scale(1.1);
+            border-color: #60a61e;
+            box-shadow: 0 4px 12px rgba(96, 166, 30, 0.2);
+        }
+
+        .export__file input {
+            display: none;
+        }
+
+        .export__file .export__file-options {
+            position: absolute;
+            right: 0;
+            top: 55px;
+            width: 12rem;
+            border-radius: 12px;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(.8);
+            transform-origin: top right;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: .2s;
+            z-index: -1;
+        }
+
+        .export__file input:checked + .export__file-options {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 100;
+        }
+
+        .export__file .export__file-options label {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: .2s;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .export__file .export__file-options label:first-of-type {
+            padding: 15px;
+            background-color: #60a61e !important;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .export__file .export__file-options label:hover:not(:first-of-type) {
+            background-color: #f5f5f5;
+            padding-left: 20px;
+        }
+
+        .export__file .export__file-options i {
+            font-size: 1.3rem;
+        }
+
+        .table__body {
+            max-height: 500px;
+            overflow: auto;
+        }
+
+        .table__body::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table__body::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background-color: #c0c0c0;
+        }
+
+        .table__body::-webkit-scrollbar-track {
+            background-color: #f0f0f0;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 50%;
+            vertical-align: middle;
+            border: 2px solid #60a61e;
+        }
+
+        table, th, td {
+            border-collapse: collapse;
+            padding: 15px;
+            text-align: left;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            color: #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        tbody tr {
+            transition: all 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        tbody tr.hide {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .status.activa {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status.pendiente {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status.completada {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        thead th span.icon-arrow {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            margin-left: 8px;
+            transition: .2s;
+            font-size: 0.9rem;
+        }
+
+        thead th:hover span.icon-arrow {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        thead th.active span.icon-arrow {
+            background-color: #fff;
+            color: #60a61e;
+        }
+
+        thead th.asc span.icon-arrow {
+            transform: rotate(180deg);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .btn-icon:hover {
+            background: #60a61e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            color: #fff;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all .3s;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #60a61e;
+            box-shadow: 0 0 0 3px rgba(96, 166, 30, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #f8f9fa;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .btn-cancel {
+            padding: 12px 24px;
+            border: 2px solid #e0e0e0;
+            background: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .3s;
+            font-weight: 600;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+        .btn-submit {
+            padding: 12px 24px;
+            border: none;
+            background: linear-gradient(135deg, #60a61e, #4a8518);
+            color: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all .3s;
+            box-shadow: 0 4px 12px rgba(96, 166, 30, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(96, 166, 30, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .logo-text,
+            .nav-link span,
+            .user-details {
+                display: none;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+
+            .nav-link {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                flex-direction: row;
+                height: auto;
+            }
+
+            .nav-menu {
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;
+            }
+
+            .user-profile {
+                display: none;
+            }
+
+            .content-area {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table__header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .table__header .input-group {
+                width: 100%;
+            }
+
+            td:not(:first-of-type) {
+                min-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <span class="logo-text">Control</span>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Comisiones Activas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-percentage"></i>
+                        <span>Modificar Porcentajes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>Historial</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Permisos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Registrar Usuario</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-profile">
+            <div class="user-info">
+                <img src="https://i.pravatar.cc/150?img=60" alt="Usuario" class="user-avatar">
+                <div class="user-details">
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+                <i class="fas fa-chevron-down" style="color: #7a9999;"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title-section">
+                <h1>Comisiones Activas</h1>
+                <div class="breadcrumb">
+                    <a href="#">Dashboard</a>
+                    <span>/</span>
+                    <span>Comisiones</span>
+                </div>
+            </div>
+            <div class="top-bar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                <button class="notification-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-label">Total Comisiones</div>
+                    <div class="stat-value">$45,280</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="stat-label">Comisiones Activas</div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-label">Pendientes de Pago</div>
+                    <div class="stat-value">$12,450</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <div class="stat-label">Promedio Comisión</div>
+                    <div class="stat-value">$1,887</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5% vs mes anterior</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <main class="table" id="customers_table">
+                <section class="table__header">
+                    <h2>Lista de Comisiones</h2>
+                    <div class="input-group">
+                        <input type="search" placeholder="Buscar comisiones...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="header-buttons">
+                        <button class="btn-new" onclick="openModal()">
+                            <i class="fas fa-plus"></i>
+                            Nueva Comisión
+                        </button>
+                        <div class="export__file">
+                            <label for="export-file" class="export__file-btn" title="Exportar">
+                                <i class="fas fa-download"></i>
+                            </label>
+                            <input type="checkbox" id="export-file">
+                            <div class="export__file-options">
+                                <label>Exportar como</label>
+                                <label for="export-file" id="toPDF">PDF <i class="fas fa-file-pdf"></i></label>
+                                <label for="export-file" id="toJSON">JSON <i class="fas fa-file-code"></i></label>
+                                <label for="export-file" id="toCSV">CSV <i class="fas fa-file-csv"></i></label>
+                                <label for="export-file" id="toEXCEL">EXCEL <i class="fas fa-file-excel"></i></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table__body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID <span class="icon-arrow">↑</span></th>
+                                <th>Vendedor <span class="icon-arrow">↑</span></th>
+                                <th>Cliente <span class="icon-arrow">↑</span></th>
+                                <th>Monto Venta <span class="icon-arrow">↑</span></th>
+                                <th>Porcentaje <span class="icon-arrow">↑</span></th>
+                                <th>Comisión <span class="icon-arrow">↑</span></th>
+                                <th>Estado <span class="icon-arrow">↑</span></th>
+                                <th>Fecha <span class="icon-arrow">↑</span></th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><img src="https://i.pravatar.cc/150?img=12" alt="">Juan Pérez</td>
+                                <td>Empresa ABC</td>
+                                <td>$15,000</td>
+                                <td>8%</td>
+                                <td><strong>$1,200</strong></td>
+                                <td><span class="status activa">Activa</span></td>
+                                <td>10 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><img src="https://i.pravatar.cc/150?img=47" alt="">María García</td>
+                                <td>Tech Solutions</td>
+                                <td>$22,500</td>
+                                <td>10%</td>
+                                <td><strong>$2,250</strong></td>
+                                <td><span class="status pendiente">Pendiente</span></td>
+                                <td>09 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><img src="https://i.pravatar.cc/150?img=33" alt="">Carlos López</td>
+                                <td>Distribuidora XYZ</td>
+                                <td>$18,750</td>
+                                <td>7.5%</td>
+                                <td><strong>$1,406</strong></td>
+                                <td><span class="status completada">Completada</span></td>
+                                <td>08 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><img src="https://i.pravatar.cc/150?img=44" alt="">Ana Martínez</td>
+                                <td>Comercial Global</td>
+                                <td>$32,000</td>
+                                <td>9%</td>
+                                <td><strong>$2,880</strong></td>
+                                <td><span class="status activa">Activa</span></td>
+                                <td>07 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><img src="https://i.pravatar.cc/150?img=68" alt="">Roberto Sánchez</td>
+                                <td>Industrias MX</td>
+                                <td>$28,300</td>
+                                <td>8.5%</td>
+                                <td><strong>$2,406</strong></td>
+                                <td><span class="status activa">Activa</span></td>
+                                <td>06 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><img src="https://i.pravatar.cc/150?img=25" alt="">Laura Fernández</td>
+                                <td>Constructora ABC</td>
+                                <td>$41,200</td>
+                                <td>7%</td>
+                                <td><strong>$2,884</strong></td>
+                                <td><span class="status pendiente">Pendiente</span></td>
+                                <td>05 Oct, 2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Nueva Comisión -->
+    <div class="modal" id="comisionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nueva Comisión</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="submitComision(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="vendedor">Vendedor</label>
+                        <input type="text" id="vendedor" class="form-input" placeholder="Nombre del vendedor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cliente">Cliente</label>
+                        <input type="text" id="cliente" class="form-input" placeholder="Nombre del cliente" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="monto">Monto de Venta</label>
+                            <input type="number" id="monto" class="form-input" placeholder="15000" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="porcentaje">Porcentaje (%)</label>
+                            <input type="number" id="porcentaje" class="form-input" placeholder="8" step="0.1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="estado">Estado</label>
+                        <select id="estado" class="form-select" required>
+                            <option value="activa">Activa</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="completada">Completada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="fecha">Fecha</label>
+                        <input type="date" id="fecha" class="form-input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Comisión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const search = document.querySelector('.input-group input'),
+            table_rows = document.querySelectorAll('tbody tr'),
+            table_headings = document.querySelectorAll('thead th');
+
+        let comisionIdCounter = 7;
+
+        // Búsqueda en tiempo real
+        search.addEventListener('input', searchTable);
+
+        function searchTable() {
+            table_rows.forEach((row, i) => {
+                let table_data = row.textContent.toLowerCase(),
+                    search_data = search.value.toLowerCase();
+
+                row.classList.toggle('hide', table_data.indexOf(search_data) < 0);
+                row.style.setProperty('--delay', i / 25 + 's');
+            })
+
+            document.querySelectorAll('tbody tr:not(.hide)').forEach((visible_row, i) => {
+                visible_row.style.backgroundColor = (i % 2 == 0) ? 'transparent' : '#f8f9fa';
+            });
+        }
+
+        // Ordenamiento de columnas
+        table_headings.forEach((head, i) => {
+            let sort_asc = true;
+            head.onclick = () => {
+                table_headings.forEach(head => head.classList.remove('active'));
+                head.classList.add('active');
+
+                head.classList.toggle('asc', sort_asc);
+                sort_asc = head.classList.contains('asc') ? false : true;
+
+                sortTable(i, sort_asc);
+            }
+        })
+
+        function sortTable(column, sort_asc) {
+            [...table_rows].sort((a, b) => {
+                let first_row = a.querySelectorAll('td')[column].textContent.toLowerCase(),
+                    second_row = b.querySelectorAll('td')[column].textContent.toLowerCase();
+
+                return sort_asc ? (first_row < second_row ? 1 : -1) : (first_row < second_row ? -1 : 1);
+            }).map(sorted_row => document.querySelector('tbody').appendChild(sorted_row));
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('comisionModal').classList.add('active');
+            document.getElementById('fecha').valueAsDate = new Date();
+        }
+
+        function closeModal() {
+            document.getElementById('comisionModal').classList.remove('active');
+            document.querySelector('#comisionModal form').reset();
+        }
+
+        function submitComision(event) {
+            event.preventDefault();
+
+            const vendedor = document.getElementById('vendedor').value;
+            const cliente = document.getElementById('cliente').value;
+            const monto = parseFloat(document.getElementById('monto').value);
+            const porcentaje = parseFloat(document.getElementById('porcentaje').value);
+            const estado = document.getElementById('estado').value;
+            const fecha = new Date(document.getElementById('fecha').value);
+
+            const comision = (monto * porcentaje) / 100;
+            const formattedDate = fecha.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            // Generar avatar aleatorio
+            const randomAvatar = Math.floor(Math.random() * 70) + 1;
+
+            const newRow = `
+                <tr>
+                    <td>${comisionIdCounter}</td>
+                    <td><img src="https://i.pravatar.cc/150?img=${randomAvatar}" alt="">${vendedor}</td>
+                    <td>${cliente}</td>
+                    <td>${monto.toLocaleString()}</td>
+                    <td>${porcentaje}%</td>
+                    <td><strong>${comision.toLocaleString()}</strong></td>
+                    <td><span class="status ${estado}">${estado.charAt(0).toUpperCase() + estado.slice(1)}</span></td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon" title="Ver"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon" title="Eliminar"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            document.querySelector('tbody').insertAdjacentHTML('afterbegin', newRow);
+            comisionIdCounter++;
+
+            closeModal();
+            
+            // Actualizar las filas de la tabla para búsqueda y ordenamiento
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('comisionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Exportar funciones
+        document.getElementById('toPDF').onclick = () => {
+            window.print();
+            document.getElementById('export-file').checked = false;
+        };
+
+        document.getElementById('toCSV').onclick = () => {
+            alert('Función de exportar a CSV - Implementar con backend');
+            document.getElementById('export-file').checked = false;
+        };
+
+        document.getElementById('toJSON').onclick = () => {
+            alert('Función de exportar a JSON - Implementar con backend');
+            document.getElementById('export-file').checked = false;
+        };
+
+        document.getElementById('toEXCEL').onclick = () => {
+            alert('Función de exportar a EXCEL - Implementar con backend');
+            document.getElementById('export-file').checked = false;
+        };
+    </script>
+</body>
+</html>
